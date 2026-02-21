@@ -1,0 +1,61 @@
+# Luxury Brand Genome Template
+
+brand: "Your Luxury Brand"
+version: "1.0.0"
+created: "2025-01-01"
+
+metadata:
+  industry: "luxury"
+  company_size: ""
+
+genes:
+
+  - gene_id: "pricing-never-discount"
+    category: "pricing"
+    trigger:
+      event: "discount_request"
+      channel: ["any"]
+    decision_tree:
+      evaluate: "always"
+      branches:
+        any_request:
+          action: "politely_decline_emphasize_value"
+          tone: "gracious_firm"
+          never: ["discount", "flash_sale", "promo_code", "price_match"]
+    output_constraints:
+      forbidden_words: ["sale", "discount", "deal", "cheap", "affordable", "bargain"]
+
+  - gene_id: "communication-exclusivity"
+    category: "communication"
+    trigger:
+      event: "marketing_communication"
+      channel: ["email", "social", "advertising"]
+    decision_tree:
+      evaluate: "audience_segment"
+      branches:
+        existing_client:
+          action: "personal_invitation_tone"
+          tone: "intimate_exclusive"
+          never: ["mass_marketing_language", "urgency_tactics"]
+        prospect:
+          action: "aspirational_storytelling"
+          tone: "elevated_mysterious"
+          never: ["hard_sell", "feature_comparison", "price_mention"]
+
+  - gene_id: "crisis-quality-issue"
+    category: "crisis"
+    trigger:
+      event: "product_quality_complaint"
+      severity: ["medium", "high"]
+    decision_tree:
+      evaluate: "complaint_validity"
+      branches:
+        valid:
+          action: "immediate_replacement_personal_apology"
+          tone: "deeply_concerned_personal"
+          response_speed: "within_1_hour"
+          never: ["ask_for_proof_first", "suggest_user_error"]
+        questionable:
+          action: "investigate_with_care"
+          tone: "attentive_professional"
+          never: ["dismiss", "delay"]

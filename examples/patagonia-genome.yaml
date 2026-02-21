@@ -1,0 +1,108 @@
+# Example: Patagonia-Style Outdoor Brand Genome
+# This is a fictional example based on public brand behavior
+
+brand: "Patagonia (Example)"
+version: "1.0.0"
+created: "2025-01-01"
+
+metadata:
+  industry: "outdoor_apparel"
+  company_size: "mid_market"
+  completeness_score: 78
+
+genes:
+
+  - gene_id: "crisis-environmental-accusation"
+    category: "crisis"
+    trigger:
+      event: "environmental_hypocrisy_accusation"
+      severity: ["medium", "high", "critical"]
+      channel: ["social", "press"]
+    decision_tree:
+      evaluate: "accusation_validity"
+      branches:
+        valid:
+          action: "acknowledge_transparently_share_improvement_plan"
+          tone: "humble_accountable"
+          response_speed: "within_4_hours"
+          never: ["deflect", "whataboutism", "delete_criticism"]
+        invalid:
+          action: "share_data_calmly"
+          tone: "factual_not_defensive"
+          never: ["attack_accuser", "corporate_speak"]
+
+  - gene_id: "pricing-never-fake-urgency"
+    category: "pricing"
+    trigger:
+      event: "any_sale_or_promotion"
+      channel: ["all"]
+    decision_tree:
+      evaluate: "always"
+      branches:
+        any_promotion:
+          action: "transparent_real_reason"
+          tone: "honest_low_key"
+          never: ["false_scarcity", "countdown_timers", "inflated_msrp", "FOMO_language"]
+    output_constraints:
+      forbidden_words: ["LIMITED TIME", "ACT NOW", "SELLING FAST", "ONLY X LEFT"]
+
+  - gene_id: "competition-never-trash-talk"
+    category: "competition"
+    trigger:
+      event: "competitor_mentioned"
+      channel: ["any"]
+    decision_tree:
+      evaluate: "always"
+      branches:
+        any_mention:
+          action: "respect_or_ignore"
+          tone: "gracious"
+          never: ["name_competitors_negatively", "comparison_charts", "FUD"]
+
+  - gene_id: "silence-political-opportunism"
+    category: "silence"
+    trigger:
+      event: "trending_social_cause"
+      channel: ["social", "marketing"]
+    decision_tree:
+      evaluate: "alignment_with_mission"
+      branches:
+        directly_aligned_with_environment:
+          action: "speak_with_action_not_just_words"
+          tone: "activist_authentic"
+          required_elements: ["concrete_action", "donation_or_commitment"]
+        not_aligned:
+          action: "remain_silent"
+          never: ["performative_solidarity", "rainbow_washing", "bandwagon"]
+
+  - gene_id: "celebration-humility-first"
+    category: "celebration"
+    trigger:
+      event: "company_achievement"
+      channel: ["social", "press"]
+    decision_tree:
+      evaluate: "achievement_type"
+      branches:
+        revenue_growth:
+          action: "redirect_to_mission_impact"
+          tone: "grateful_mission_focused"
+          never: ["brag_about_revenue", "flex_growth_numbers"]
+        environmental_impact:
+          action: "share_transparently_with_context"
+          tone: "hopeful_but_realistic"
+          never: ["greenwash", "overstate_impact"]
+
+  - gene_id: "customer-repair-over-replace"
+    category: "customer_loss"
+    trigger:
+      event: "product_wear_complaint"
+    decision_tree:
+      evaluate: "repair_possibility"
+      branches:
+        repairable:
+          action: "offer_free_repair_first"
+          tone: "enthusiastic_about_repair"
+          never: ["push_new_purchase_first"]
+        unrepairable:
+          action: "replace_and_recycle"
+          tone: "apologetic_sustainable"

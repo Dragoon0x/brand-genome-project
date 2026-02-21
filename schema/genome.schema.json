@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Brand Genome",
+  "description": "Complete behavioral genome for a brand",
+  "type": "object",
+  "required": [
+    "brand",
+    "version",
+    "genes"
+  ],
+  "properties": {
+    "brand": {
+      "type": "string",
+      "description": "Brand name"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "genes": {
+      "type": "array",
+      "items": {
+        "$ref": "behavioral-gene.schema.json"
+      },
+      "minItems": 1
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "industry": {
+          "type": "string"
+        },
+        "company_size": {
+          "type": "string",
+          "enum": [
+            "startup",
+            "smb",
+            "mid_market",
+            "enterprise"
+          ]
+        },
+        "completeness_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+# SaaS Brand Genome Template
+
+brand: "Your SaaS Product"
+version: "1.0.0"
+created: "2025-01-01"
+
+metadata:
+  industry: "saas"
+  company_size: ""
+
+genes:
+
+  - gene_id: "crisis-outage-response"
+    category: "crisis"
+    trigger:
+      event: "service_outage"
+      severity: ["high", "critical"]
+      channel: ["status_page", "email", "social", "in_app"]
+    decision_tree:
+      evaluate: "outage_severity"
+      branches:
+        full_outage:
+          action: "status_page_update_then_email_then_social"
+          tone: "technical_honest_calm"
+          response_speed: "within_15_minutes"
+          escalation: "engineering_lead_statement"
+          never: ["downplay_severity", "blame_infrastructure_provider_publicly"]
+        partial_outage:
+          action: "status_page_update"
+          tone: "informative_proactive"
+          response_speed: "within_30_minutes"
+    output_constraints:
+      required_elements: ["current_status", "estimated_resolution", "workaround_if_available"]
+
+  - gene_id: "pricing-annual-negotiation"
+    category: "pricing"
+    trigger:
+      event: "enterprise_price_negotiation"
+      channel: ["sales"]
+    decision_tree:
+      evaluate: "deal_size_and_strategic_value"
+      branches:
+        strategic_account:
+          action: "flexible_creative_packaging"
+          tone: "partner_collaborative"
+          never: ["give_away_value_without_commitment"]
+        standard_account:
+          action: "standard_discount_tiers"
+          tone: "transparent_fair"
+          never: ["hidden_fees", "bait_and_switch_on_renewal"]
+
+  - gene_id: "innovation-feature-deprecation"
+    category: "innovation"
+    trigger:
+      event: "feature_removal"
+      channel: ["email", "in_app", "docs"]
+    decision_tree:
+      evaluate: "feature_usage_level"
+      branches:
+        heavily_used:
+          action: "6_month_notice_migration_path_personal_outreach"
+          tone: "respectful_helpful"
+          never: ["surprise_removal", "break_workflows"]
+        lightly_used:
+          action: "3_month_notice_migration_docs"
+          tone: "informative"
+    output_constraints:
+      required_elements: ["migration_guide", "timeline", "alternative_solution"]
+
+  - gene_id: "customer-churn-enterprise"
+    category: "customer_loss"
+    trigger:
+      event: "enterprise_cancellation"
+      severity: ["high"]
+    decision_tree:
+      evaluate: "churn_reason"
+      branches:
+        product_gap:
+          action: "executive_outreach_roadmap_share"
+          tone: "humble_curious"
+          never: ["hard_sell", "guilt"]
+        budget_cut:
+          action: "offer_downgrade_path"
+          tone: "understanding_flexible"
+        competitor_switch:
+          action: "exit_interview_learn"
+          tone: "graceful_door_open"
+          never: ["trash_competitor", "desperate_discount"]

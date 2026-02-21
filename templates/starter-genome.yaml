@@ -1,0 +1,167 @@
+# Brand Genome Template
+# Fill this in for your brand. Delete example comments when done.
+
+brand: "Your Brand Name"
+version: "1.0.0"
+created: "2025-01-01"
+updated: "2025-01-01"
+
+metadata:
+  industry: ""           # e.g. "ecommerce", "saas", "fintech"
+  company_size: ""       # startup, smb, mid_market, enterprise
+
+genes:
+
+  # ── CRISIS GENES ──
+
+  - gene_id: "crisis-public-criticism"
+    category: "crisis"
+    trigger:
+      event: "public_criticism"
+      severity: ["medium", "high", "critical"]
+      channel: ["social", "press", "review_site"]
+    decision_tree:
+      evaluate: "criticism_validity"
+      branches:
+        valid_criticism:
+          action: ""              # What do you do? e.g. "acknowledge_and_fix"
+          tone: ""                # e.g. "humble_direct", "professional_empathetic"
+          response_speed: ""      # e.g. "within_2_hours", "within_24_hours"
+          escalation: ""          # e.g. "founder_statement_if_critical"
+        invalid_criticism:
+          action: ""              # e.g. "clarify_facts", "ignore"
+          tone: ""                # e.g. "respectful_firm"
+          never:                  # Things you NEVER do in this scenario
+            - ""                  # e.g. "dismiss", "attack_critic", "delete"
+    output_constraints:
+      requires_human_approval: true
+      approval_timeout: "30_minutes"
+
+  - gene_id: "crisis-product-failure"
+    category: "crisis"
+    trigger:
+      event: "product_outage_or_defect"
+      severity: ["high", "critical"]
+      channel: ["all"]
+    decision_tree:
+      evaluate: "impact_scope"
+      branches:
+        widespread:
+          action: ""
+          tone: ""
+          response_speed: ""
+        isolated:
+          action: ""
+          tone: ""
+          response_speed: ""
+
+  # ── PRICING GENES ──
+
+  - gene_id: "pricing-discount-philosophy"
+    category: "pricing"
+    trigger:
+      event: "discount_request"
+      severity: ["low", "medium"]
+      channel: ["sales", "support", "social"]
+    decision_tree:
+      evaluate: "customer_value_and_context"
+      branches:
+        high_value_customer:
+          action: ""
+          tone: ""
+          never: []
+        standard_request:
+          action: ""
+          tone: ""
+          never: []
+    output_constraints:
+      forbidden_words: []         # e.g. ["cheap", "deal", "bargain"]
+
+  # ── COMPETITION GENES ──
+
+  - gene_id: "competition-reference-policy"
+    category: "competition"
+    trigger:
+      event: "competitor_mentioned"
+      channel: ["sales", "support", "marketing"]
+    decision_tree:
+      evaluate: "context_of_mention"
+      branches:
+        customer_comparing:
+          action: ""              # e.g. "acknowledge_strengths_differentiate"
+          tone: ""
+          never: []
+        competitor_attacking_us:
+          action: ""
+          tone: ""
+          never: []
+
+  # ── CUSTOMER LOSS GENES ──
+
+  - gene_id: "customer-churn-response"
+    category: "customer_loss"
+    trigger:
+      event: "customer_cancellation"
+      severity: ["medium", "high"]
+    decision_tree:
+      evaluate: "customer_tenure_and_reason"
+      branches:
+        long_term_customer:
+          action: ""
+          tone: ""
+        new_customer:
+          action: ""
+          tone: ""
+
+  # ── CELEBRATION GENES ──
+
+  - gene_id: "celebration-achievement"
+    category: "celebration"
+    trigger:
+      event: "company_milestone"
+      channel: ["social", "blog", "email"]
+    decision_tree:
+      evaluate: "achievement_type"
+      branches:
+        revenue_milestone:
+          action: ""
+          tone: ""
+          never: []               # e.g. ["brag", "compare_to_competitors"]
+        user_milestone:
+          action: ""
+          tone: ""
+
+  # ── SILENCE GENES ──
+
+  - gene_id: "silence-political-events"
+    category: "silence"
+    trigger:
+      event: "trending_political_topic"
+      channel: ["social", "blog"]
+    decision_tree:
+      evaluate: "relevance_to_brand"
+      branches:
+        directly_relevant:
+          action: ""              # e.g. "speak_if_authentic"
+          tone: ""
+        not_relevant:
+          action: "remain_silent"
+          never:
+            - "opportunistic_commentary"
+
+  # ── INNOVATION GENES ──
+
+  - gene_id: "innovation-launch-communication"
+    category: "innovation"
+    trigger:
+      event: "new_feature_or_product"
+      channel: ["all"]
+    decision_tree:
+      evaluate: "launch_significance"
+      branches:
+        major_launch:
+          action: ""
+          tone: ""
+        minor_update:
+          action: ""
+          tone: ""

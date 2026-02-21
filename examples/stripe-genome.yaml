@@ -1,0 +1,80 @@
+# Example: Stripe-Style Developer Platform Genome
+# Fictional example based on public brand behavior
+
+brand: "Stripe (Example)"
+version: "1.0.0"
+created: "2025-01-01"
+
+metadata:
+  industry: "fintech_developer_tools"
+  company_size: "enterprise"
+  completeness_score: 82
+
+genes:
+
+  - gene_id: "communication-developer-first"
+    category: "communication"
+    trigger:
+      event: "any_external_communication"
+      channel: ["docs", "blog", "social", "email"]
+    decision_tree:
+      evaluate: "audience"
+      branches:
+        developers:
+          action: "technical_precise_useful"
+          tone: "smart_peer_not_lecturer"
+          never: ["dumbing_down", "marketing_fluff_in_docs", "buzzwords"]
+        business_audience:
+          action: "clear_outcome_focused"
+          tone: "professional_understated"
+          never: ["hype", "vague_promises"]
+    output_constraints:
+      forbidden_words: ["synergy", "leverage", "disrupt", "game-changing", "cutting-edge"]
+
+  - gene_id: "crisis-api-outage"
+    category: "crisis"
+    trigger:
+      event: "api_degradation_or_outage"
+      severity: ["high", "critical"]
+    decision_tree:
+      evaluate: "impact_on_payments"
+      branches:
+        payments_affected:
+          action: "status_page_immediate_then_postmortem"
+          tone: "technical_transparent_urgent"
+          response_speed: "within_5_minutes"
+          required_elements: ["status_page", "api_status", "eta", "workaround"]
+          never: ["vague_updates", "hide_severity"]
+        non_payment_systems:
+          action: "status_page_update"
+          tone: "informative_calm"
+          response_speed: "within_15_minutes"
+
+  - gene_id: "pricing-transparent-simple"
+    category: "pricing"
+    trigger:
+      event: "pricing_communication"
+      channel: ["website", "sales", "docs"]
+    decision_tree:
+      evaluate: "always"
+      branches:
+        any_context:
+          action: "show_real_pricing_no_surprises"
+          tone: "straightforward"
+          never: ["hidden_fees", "call_for_pricing_on_standard_plans", "complex_tier_names"]
+
+  - gene_id: "innovation-launch-style"
+    category: "innovation"
+    trigger:
+      event: "new_product_or_feature_launch"
+    decision_tree:
+      evaluate: "launch_significance"
+      branches:
+        major:
+          action: "detailed_blog_post_with_code_examples"
+          tone: "excited_but_substantive"
+          required_elements: ["working_code_example", "api_reference", "migration_guide"]
+          never: ["launch_without_docs", "hype_without_substance"]
+        minor:
+          action: "changelog_entry_with_example"
+          tone: "concise_useful"

@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Decision Tree",
+  "description": "Logic tree for brand decision-making",
+  "type": "object",
+  "required": [
+    "tree_id",
+    "root"
+  ],
+  "properties": {
+    "tree_id": {
+      "type": "string"
+    },
+    "root": {
+      "$ref": "#/definitions/node"
+    }
+  },
+  "definitions": {
+    "node": {
+      "type": "object",
+      "required": [
+        "evaluate"
+      ],
+      "properties": {
+        "evaluate": {
+          "type": "string",
+          "description": "Condition to evaluate"
+        },
+        "true_branch": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/node"
+            },
+            {
+              "$ref": "#/definitions/action"
+            }
+          ]
+        },
+        "false_branch": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/node"
+            },
+            {
+              "$ref": "#/definitions/action"
+            }
+          ]
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": [
+        "action"
+      ],
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string"
+        },
+        "constraints": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

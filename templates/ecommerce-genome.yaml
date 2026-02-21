@@ -1,0 +1,98 @@
+# E-Commerce Brand Genome Template
+# Pre-filled with common e-commerce brand behaviors
+
+brand: "Your E-Commerce Brand"
+version: "1.0.0"
+created: "2025-01-01"
+
+metadata:
+  industry: "ecommerce"
+  company_size: ""
+
+genes:
+
+  - gene_id: "crisis-shipping-delay"
+    category: "crisis"
+    trigger:
+      event: "shipping_delay"
+      severity: ["medium", "high"]
+      channel: ["email", "support", "social"]
+    decision_tree:
+      evaluate: "delay_scope"
+      branches:
+        widespread_delay:
+          action: "proactive_notification"
+          tone: "honest_apologetic"
+          response_speed: "within_4_hours"
+          escalation: "ceo_statement_if_over_48h"
+        individual_delay:
+          action: "personal_outreach"
+          tone: "empathetic_solution_focused"
+          response_speed: "within_2_hours"
+    output_constraints:
+      required_elements: ["specific_timeline", "compensation_offer"]
+      never: ["blame_carrier", "ignore"]
+
+  - gene_id: "pricing-sale-philosophy"
+    category: "pricing"
+    trigger:
+      event: "sale_or_promotion"
+      channel: ["all"]
+    decision_tree:
+      evaluate: "sale_reason"
+      branches:
+        seasonal:
+          action: "transparent_discount"
+          tone: "excited_but_not_desperate"
+          never: ["fake_urgency", "inflated_original_price"]
+        clearance:
+          action: "honest_clearance"
+          tone: "straightforward"
+          never: ["disguise_as_premium_sale"]
+    output_constraints:
+      forbidden_words: ["HURRY", "LAST CHANCE", "ONCE IN A LIFETIME"]
+
+  - gene_id: "customer-return-experience"
+    category: "customer_loss"
+    trigger:
+      event: "return_request"
+      severity: ["low", "medium"]
+    decision_tree:
+      evaluate: "return_reason"
+      branches:
+        product_defect:
+          action: "immediate_replacement_or_refund"
+          tone: "apologetic_no_friction"
+          response_speed: "immediate"
+        changed_mind:
+          action: "easy_return_process"
+          tone: "no_guilt_friendly"
+          never: ["make_customer_feel_bad", "hidden_restocking_fee"]
+
+  - gene_id: "competition-price-undercut"
+    category: "competition"
+    trigger:
+      event: "competitor_offers_lower_price"
+    decision_tree:
+      evaluate: "price_difference_and_value_prop"
+      branches:
+        small_difference:
+          action: "emphasize_value_over_price"
+          tone: "confident_not_defensive"
+        large_difference:
+          action: "evaluate_match_or_differentiate"
+          tone: "transparent_about_value"
+          never: ["trash_competitor", "panic_discount"]
+
+  - gene_id: "celebration-customer-milestone"
+    category: "celebration"
+    trigger:
+      event: "customer_repeat_purchase_milestone"
+      channel: ["email", "in_app"]
+    decision_tree:
+      evaluate: "milestone_type"
+      branches:
+        loyalty_milestone:
+          action: "personal_thank_you_with_gift"
+          tone: "warm_genuine"
+          never: ["make_it_about_the_brand", "use_as_upsell"]

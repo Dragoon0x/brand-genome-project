@@ -1,0 +1,14 @@
+{
+  "name": "brand-genome-project",
+  "version": "1.0.0",
+  "description": "Map brand behavior as decision DNA for AI agents",
+  "author": "Dragoon",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node validator/validate.js",
+    "score": "node validator/completeness-score.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

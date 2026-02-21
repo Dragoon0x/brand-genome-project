@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Behavioral Gene",
+  "description": "A single behavioral gene encoding one brand behavior",
+  "type": "object",
+  "required": [
+    "gene_id",
+    "category",
+    "trigger",
+    "decision_tree"
+  ],
+  "properties": {
+    "gene_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "crisis",
+        "pricing",
+        "competition",
+        "customer_loss",
+        "celebration",
+        "silence",
+        "innovation",
+        "communication",
+        "identity"
+      ]
+    },
+    "trigger": {
+      "type": "object",
+      "required": [
+        "event"
+      ],
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        },
+        "channel": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "decision_tree": {
+      "type": "object",
+      "required": [
+        "evaluate",
+        "branches"
+      ],
+      "properties": {
+        "evaluate": {
+          "type": "string"
+        },
+        "branches": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/branch"
+          }
+        }
+      }
+    },
+    "output_constraints": {
+      "type": "object",
+      "properties": {
+        "max_response_length": {
+          "type": "integer"
+        },
+        "requires_human_approval": {
+          "type": "boolean"
+        },
+        "approval_timeout": {
+          "type": "string"
+        },
+        "forbidden_words": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_elements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "branch": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string"
+        },
+        "response_speed": {
+          "type": "string"
+        },
+        "escalation": {
+          "type": "string"
+        },
+        "never": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
